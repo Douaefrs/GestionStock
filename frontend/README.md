@@ -1,13 +1,18 @@
 # StockDress – Frontend
 
-Interface de démonstration réalisée en HTML, CSS et JavaScript.
+Interface web de gestion de stock d'un magasin de vêtements, réalisée en HTML, CSS et JavaScript.
 
 ## Lancer le projet
-Ouvrir `index.html` dans un navigateur. Pour le développement, utiliser VS Code avec Live Server.
 
-Identifiants de démonstration : `admin` / `admin123`.
+1. Copier le dossier `GestionStock` dans `C:/xampp/htdocs/`.
+2. Démarrer Apache et MySQL depuis XAMPP.
+3. Importer `database.sql` dans phpMyAdmin.
+4. Ouvrir http://localhost/GestionStock/frontend/
+
+Un compte administrateur doit exister dans la table `users`, avec un mot de passe haché par `password_hash()`.
 
 ## Pages
+
 - `index.html` : connexion
 - `dashboard.html` : tableau de bord
 - `products.html` : ajout, affichage, recherche, modification et suppression des vêtements
@@ -15,7 +20,8 @@ Identifiants de démonstration : `admin` / `admin123`.
 - `alerts.html` : alertes de stock faible
 - `categories.html` : affichage et ajout des catégories
 
-## Important – intégration PHP/MySQL
-Cette version utilise `localStorage` et des données de démonstration dans `js/app.js`. Elle ne constitue pas encore une connexion à MySQL.
-Pour l'intégration, la partie Backend devra remplacer les lectures/écritures de démonstration par des appels vers les scripts PHP (par exemple `api/products.php`, `api/categories.php`, `api/stock.php`, `api/login.php`) avec `fetch()`. Les noms et formats des champs doivent être convenus entre Frontend et Backend.
-Le seuil de stock est provisoirement fixé à 10 dans la démonstration ; il devra être confirmé et géré par le Backend si nécessaire.
+## Intégration Backend
+
+Le frontend communique avec l'API PHP (dossier `api/`) via `fetch()`. Les données sont enregistrées dans la base MySQL `stockdress`.
+
+Le seuil d'alerte est enregistré dans la colonne `threshold` de la table `products` (10 par défaut).
