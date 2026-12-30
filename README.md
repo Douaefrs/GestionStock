@@ -113,3 +113,5 @@ C:\xampp\php\php.exe -r "echo password_hash('VotreMotDePasse', PASSWORD_DEFAULT)
 ```
 
 Puis ajouter dans phpMyAdmin, table `users`, une ligne avec le nom d'utilisateur et ce hash dans `password_hash`.
+## Lien de l'application
+[Accéder à StockDress](http://stockdress.infinityfree.io)
