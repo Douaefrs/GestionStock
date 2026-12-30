@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fr">
 
@@ -11,7 +10,36 @@
 
 <body>
     <div class="app-layout">
-
+        <aside class="sidebar"><a class="brand" href="dashboard.html"><span>♡</span><b>StockDress</b></a>
+            <nav><a href="dashboard.html" data-page="dashboard">⌂ <span>Tableau de bord</span></a><a
+                    href="products.html" data-page="products">♧ <span>Vêtements</span></a><a href="stock.html"
+                    data-page="stock">▣ <span>Stock</span></a><a href="alerts.html" data-page="alerts">⚠
+                    <span>Alertes</span></a><a href="categories.html" data-page="categories">▦
+                    <span>Catégories</span></a></nav><button class="logout" id="logoutBtn">↪
+                <span>Déconnexion</span></button>
+        </aside>
+        <main class="main-area">
+            <header class="topbar"><button class="menu-toggle" id="menuToggle">☰</button>
+                <div><span class="muted">Espace administrateur</span><strong>StockDress</strong></div>
+                <div class="profile">● <span>Admin</span></div>
+            </header>
+            <div class="content">
+                <div class="page-heading">
+                    <div><span class="eyebrow">CATALOGUE</span>
+                        <h1>Liste des vêtements</h1>
+                        <p class="muted">Consultez et gérez les articles de votre magasin.</p>
+                    </div><button class="btn primary" id="showProductForm">＋ Ajouter</button>
+                </div>
+                <section class="panel form-panel hidden" id="productFormPanel">
+                    <div class="panel-head">
+                        <h2 id="productFormTitle">Ajouter un vêtement</h2><button class="icon-btn"
+                            id="closeProductForm">×</button>
+                    </div>
+                    <form id="productForm" class="form-grid"><input type="hidden" name="id"><label class="wide">Nom du
+                            vêtement<input name="name" required
+                                placeholder="Ex : T-shirt Rose"></label><label>Catégorie<select name="category"
+                                id="productCategory" required></select></label><label>Taille<select name="size"
+                                required>
         <aside class="sidebar">
             <a class="brand" href="dashboard.html">
                 <span>♡</span><b>StockDress</b>
@@ -82,6 +110,20 @@
                                 <option>M</option>
                                 <option>L</option>
                                 <option>XL</option>
+                            </select></label><label>Couleur<input name="color" required
+                                placeholder="Rose, Noir..."></label><label>Prix (DH)<input name="price" type="number"
+                                min="0" step=".01" required></label><label>Quantité<input name="quantity" type="number"
+                                min="0" required></label><label class="wide">Image (facultative)<input name="image"
+                                type="file" accept="image/*" id="productImage"></label>
+                        <div class="wide form-actions"><button type="button" class="btn secondary"
+                                id="cancelProduct">Annuler</button><button class="btn primary">Enregistrer</button>
+                        </div>
+                    </form>
+                </section>
+                <section class="panel">
+                    <div class="toolbar"><input id="productSearch"
+                            placeholder="⌕ Rechercher par nom ou identifiant..."><span class="muted"
+                            id="productCount"></span></div>
                             </select>
                         </label>
 
@@ -123,7 +165,6 @@
                         <input id="productSearch" placeholder="⌕ Rechercher par nom ou identifiant...">
                         <span class="muted" id="productCount"></span>
                     </div>
-
                     <div class="table-wrap">
                         <table>
                             <thead>
@@ -137,6 +178,17 @@
                                     <th>Actions</th>
                                 </tr>
                             </thead>
+                            <tbody id="productRows"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
 
                             <tbody id="productRows"></tbody>
                         </table>
